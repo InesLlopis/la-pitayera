@@ -20,7 +20,12 @@
     </div>
     {% else %}
     <div class="nav-item text-nowrap">
+      {% comment %} UD5.2
       <a class="nav-link px-3" href="{% url 'login' %}">Iniciar sesión</a>
+      {% endcomment %}
+      {% comment %}UD5.4{% endcomment %}
+      <a class="nav-link px-3" href="{% url 'account_login' %}">Iniciar sesión</a>
+
     </div>
     {% endif %}
   </div>
