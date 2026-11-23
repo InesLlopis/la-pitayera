@@ -1,0 +1,66 @@
+{% extends 'common/base.html' %}
+
+{% block style %}
+{{ block.super }}
+<style>
+    body {
+        background-color: #f1f4f8 !important;
+    }
+
+    h1 {
+        margin: 2.5rem 1rem 0;
+        color: #212529;
+        text-align: center;
+    }
+
+    body > p {
+        max-width: 28rem;
+        margin: 0.75rem auto;
+        padding: 0 1rem;
+        text-align: center;
+    }
+
+    form {
+        width: calc(100% - 2rem);
+        max-width: 28rem;
+        margin: 1.5rem auto 4rem;
+        padding: 2rem;
+        background-color: #fff;
+        border: 1px solid #dee2e6;
+        border-radius: 1rem;
+        box-shadow: 0 1rem 2rem rgba(33, 37, 41, 0.1);
+    }
+
+    form p {
+        margin-bottom: 1.25rem;
+    }
+
+    form label {
+        display: block;
+        margin-bottom: 0.4rem;
+        font-weight: 600;
+    }
+
+    form input:not([type="checkbox"]) {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 0.7rem 0.8rem;
+        border: 1px solid #ced4da;
+        border-radius: 0.5rem;
+    }
+
+    form button[type="submit"] {
+        width: 100%;
+        padding: 0.7rem;
+        color: #fff;
+        font-weight: 600;
+        background-color: #0d6efd;
+        border: 0;
+        border-radius: 0.5rem;
+    }
+
+    form button[type="submit"]:hover {
+        background-color: #0b5ed7;
+    }
+</style>
+{% endblock style %}
