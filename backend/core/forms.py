@@ -84,7 +84,7 @@ class PedidoCreateUpdateForm(forms.ModelForm):
     # UD4.3.c
     def clean_fecha(self):
         fecha = self.cleaned_data['fecha']
-        if fecha < timezone.now():
+        if fecha < timezone.localdate():
             raise ValidationError("La fecha del pedido no puede ser anterior a la actual.")
         return fecha
     
