@@ -166,3 +166,6 @@ AUTH_USER_MODEL = 'usuarios.MyUser'
 # UD5.2
 LOGIN_REDIRECT_URL = 'panel'
 LOGOUT_REDIRECT_URL = 'home'
+
+# UD5.3
+LOGIN_URL = 'login'

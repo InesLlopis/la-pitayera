@@ -1,4 +1,3 @@
-from django.shortcuts import render
 from django.views.generic import ListView, DetailView
 from billing.models import Cliente, Factura, Cobro
 
@@ -13,38 +12,48 @@ from django.contrib.messages.views import SuccessMessageMixin
 # UD4.4.c
 from .forms import ClienteCreateUpdateForm, FacturaCreateUpdateForm, CobroCreateUpdateForm
 
+# UD5.3
+from django.utils.decorators import method_decorator
+from django.contrib.auth.decorators import login_required
 
+# UD5.3
+@method_decorator(login_required, name="dispatch")
 class ClienteListView(OrderingByIdMixin, ListView): # UD4.2.i
     model = Cliente
     template_name = 'billing/cliente_list.html'
     # UD3.8.b
     paginate_by = 5
 
-
+# UD5.3
+@method_decorator(login_required, name="dispatch")
 class ClienteDetailView(DetailView):
     model = Cliente
     template_name = 'billing/cliente_detail.html'
 
-
+# UD5.3
+@method_decorator(login_required, name="dispatch")
 class FacturaListView(OrderingByIdMixin, ListView): # UD4.2.i
     model = Factura
     template_name = 'billing/factura_list.html'
     # UD3.8.b
     paginate_by = 5
 
-
+# UD5.3
+@method_decorator(login_required, name="dispatch")
 class FacturaDetailView(DetailView):
     model = Factura
     template_name = 'billing/factura_detail.html'
 
-
+# UD5.3
+@method_decorator(login_required, name="dispatch")
 class CobroListView(OrderingByIdMixin, ListView): # UD4.2.i
     model = Cobro
     template_name = 'billing/cobro_list.html'
     # UD3.8.b
     paginate_by = 5
 
-
+# UD5.3
+@method_decorator(login_required, name="dispatch")
 class CobroDetailView(DetailView):
     model = Cobro
     template_name = 'billing/cobro_detail.html'
@@ -53,6 +62,8 @@ class CobroDetailView(DetailView):
 # UD4.2
 
 # UD4.2.a
+# UD5.3
+@method_decorator(login_required, name="dispatch")
 class ClienteCreateView(SuccessMessageMixin, CreateUpdateContextMixin, CreateView): # UD4.2.d
     # model = Cliente
     # fields = ['nombre', 'apellidos', 'nif', 'email']
@@ -74,6 +85,8 @@ class ClienteCreateView(SuccessMessageMixin, CreateUpdateContextMixin, CreateVie
             return "'{}' creado correctamente".format(str(self.object))
 
 # UD4.2.a
+# UD5.3
+@method_decorator(login_required, name="dispatch")
 class ClienteUpdateView(SuccessMessageMixin, CreateUpdateContextMixin, UpdateView): # UD4.2.d
     model = Cliente
     # fields = ['nombre', 'apellidos', 'nif', 'email']
@@ -96,6 +109,8 @@ class ClienteUpdateView(SuccessMessageMixin, CreateUpdateContextMixin, UpdateVie
         return "'{}' actualizado correctamente".format(str(self.object))
 
 # UD4.2.a
+# UD5.3
+@method_decorator(login_required, name="dispatch")
 class ClienteDeleteView(DeleteMixin, DeleteView): # UD4.2.f
     model = Cliente
     success_url = reverse_lazy('cliente_list')
@@ -107,6 +122,8 @@ class ClienteDeleteView(DeleteMixin, DeleteView): # UD4.2.f
 
 
 # UD4.2.a
+# UD5.3
+@method_decorator(login_required, name="dispatch")
 class FacturaCreateView(SuccessMessageMixin, CreateUpdateContextMixin, CreateView): # UD4.2.d
     # model = Factura
     # fields = ['cliente', 'n_factura', 'concepto', 'fecha', 'total']
@@ -129,6 +146,8 @@ class FacturaCreateView(SuccessMessageMixin, CreateUpdateContextMixin, CreateVie
         
     
 # UD4.2.a
+# UD5.3
+@method_decorator(login_required, name="dispatch")
 class FacturaUpdateView(SuccessMessageMixin, CreateUpdateContextMixin, UpdateView): # UD4.2.d
     model = Factura
     # fields = ['cliente', 'n_factura', 'concepto', 'fecha', 'total']
@@ -151,6 +170,8 @@ class FacturaUpdateView(SuccessMessageMixin, CreateUpdateContextMixin, UpdateVie
         return "'{}' actualizada correctamente".format(str(self.object))
 
 # UD4.2.a
+# UD5.3
+@method_decorator(login_required, name="dispatch")
 class FacturaDeleteView(DeleteMixin, DeleteView): # UD4.2.f
     model = Factura
     success_url = reverse_lazy('factura_list')
@@ -162,6 +183,8 @@ class FacturaDeleteView(DeleteMixin, DeleteView): # UD4.2.f
 
 
 # UD4.2.a
+# UD5.3
+@method_decorator(login_required, name="dispatch")
 class CobroCreateView(SuccessMessageMixin, CobroMixin, CreateUpdateContextMixin, CreateView): # UD4.2.d y UD4.2.g
     # model = Cobro
     # fields = ['factura', 'fecha', 'importe']
@@ -185,6 +208,8 @@ class CobroCreateView(SuccessMessageMixin, CobroMixin, CreateUpdateContextMixin,
 
 
 # UD4.2.a
+# UD5.3
+@method_decorator(login_required, name="dispatch")
 class CobroUpdateView(SuccessMessageMixin, CobroMixin, CreateUpdateContextMixin, UpdateView): # UD4.2.d y UD4.2.g
     model = Cobro
     # fields = ['factura', 'fecha', 'importe']
@@ -207,6 +232,8 @@ class CobroUpdateView(SuccessMessageMixin, CobroMixin, CreateUpdateContextMixin,
         return "'{}' actualizado correctamente".format(str(self.object))
 
 # UD4.2.a
+# UD5.3
+@method_decorator(login_required, name="dispatch")
 class CobroDeleteView(DeleteMixin, DeleteView): # UD4.2.f
     model = Cobro
     success_url = reverse_lazy('cobro_list')
