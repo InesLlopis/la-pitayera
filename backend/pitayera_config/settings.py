@@ -60,6 +60,10 @@ INSTALLED_APPS = [
     
     # UD5.2
     'login',
+    
+    # UD5.4
+    'allauth',
+    'allauth.account',
 ]
 
 MIDDLEWARE = [
@@ -69,7 +73,11 @@ MIDDLEWARE = [
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
+    # UD5.4
+    'allauth.account.middleware.AccountMiddleware',
+    
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    
 ]
 
 ROOT_URLCONF = 'pitayera_config.urls'
@@ -168,4 +176,16 @@ LOGIN_REDIRECT_URL = 'panel'
 LOGOUT_REDIRECT_URL = 'home'
 
 # UD5.3
-LOGIN_URL = 'login'
+# LOGIN_URL = 'login'
+
+# UD5.4
+LOGIN_URL = 'account_login'
+
+# UD5.4
+AUTHENTICATION_BACKENDS = [
+    'django.contrib.auth.backends.ModelBackend',
+    'allauth.account.auth_backends.AuthenticationBackend',
+]
+
+ACCOUNT_LOGIN_METHODS = {'email'}
+ACCOUNT_SIGNUP_FIELDS = ['email*', 'password1*', 'password2*']
