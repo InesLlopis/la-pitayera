@@ -76,6 +76,10 @@ class ClienteCreateView(SuccessMessageMixin, CreateUpdateContextMixin, CreateVie
     titulo_actualizacion = None
     url_borrado = None
     
+    # URL para volver a la lista desde el formulario de creación/modificación
+    url_lista = 'cliente_list'
+
+    
     def get_success_url(self):
         object = self.object
         return reverse_lazy('cliente_update', kwargs={'pk': object.id})
@@ -98,6 +102,10 @@ class ClienteUpdateView(SuccessMessageMixin, CreateUpdateContextMixin, UpdateVie
     titulo_creacion = None
     titulo_actualizacion = 'Actualizar cliente'
     url_borrado = 'cliente_delete'
+    
+    # URL para volver a la lista desde el formulario de creación/modificación
+    url_lista = 'cliente_list'
+
 
     
     def get_success_url(self):
@@ -135,6 +143,10 @@ class FacturaCreateView(SuccessMessageMixin, CreateUpdateContextMixin, CreateVie
     titulo_creacion = 'Crear factura'
     titulo_actualizacion = None
     url_borrado = None
+    
+    # URL para volver a la lista desde el formulario de creación/modificación
+    url_lista = 'factura_list'
+
 
     def get_success_url(self):
         object = self.object
@@ -160,6 +172,10 @@ class FacturaUpdateView(SuccessMessageMixin, CreateUpdateContextMixin, UpdateVie
     titulo_creacion = None
     titulo_actualizacion = 'Actualizar factura'
     url_borrado = 'factura_delete'
+    
+    # URL para volver a la lista desde el formulario de creación/modificación
+    url_lista = 'factura_list'
+
 
     def get_success_url(self):
         object = self.object
@@ -197,6 +213,10 @@ class CobroCreateView(SuccessMessageMixin, CobroMixin, CreateUpdateContextMixin,
     titulo_creacion = 'Crear cobro'
     titulo_actualizacion = None
     url_borrado = None
+    
+    # URL para volver a la lista desde el formulario de creación/modificación
+    url_lista = 'cobro_list'
+
 
     def get_success_url(self):
         object = self.object
@@ -222,6 +242,10 @@ class CobroUpdateView(SuccessMessageMixin, CobroMixin, CreateUpdateContextMixin,
     titulo_creacion = None
     titulo_actualizacion = 'Actualizar cobro'
     url_borrado = 'cobro_delete'
+    
+    # URL para volver a la lista desde el formulario de creación/modificación
+    url_lista = 'cobro_list'
+
 
     def get_success_url(self):
         object = self.object

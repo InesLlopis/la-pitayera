@@ -17,6 +17,7 @@ class CreateUpdateContextMixin:
         context['titulo_creacion'] = self.titulo_creacion
         context['titulo_actualizacion']= self.titulo_actualizacion
         context['url_borrado'] = self.url_borrado
+        context['url_lista'] = self.url_lista
         
         return context
     
