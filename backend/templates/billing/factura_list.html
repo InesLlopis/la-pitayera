@@ -4,13 +4,19 @@
 
 {% block main_content %}
 <div class="container">
-    <h1>Lista de Facturas</h1>
+    <h1>
+        <a href="{% url 'panel' %}" class="btn btn-secondary btn-sm" aria-label="Volver al panel"
+            title="Volver al panel">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        </a>
+        <span>Lista de Facturas</span>
+    </h1>
     <div><a href="{% url 'factura_create' %}" class="btn btn-success">Crear</a></div>
     <ul class="list-group mt-3">
         {% comment %} UD3.8.b {% endcomment %}
         {% for factura in page_obj %}
         <li class="list-group-item">
-            <a href="{% url 'factura_detail' pk=factura.id %}">
+            <a href="{% url 'factura_update' pk=factura.id %}">
                 {{ factura }}
             </a>
         </li>
@@ -34,11 +40,6 @@
         <a href="?ordering={{ request.GET.ordering }}&page={{ page_obj.next_page_number }}">Siguiente</a>
         <a href="?ordering={{ request.GET.ordering }}&page={{ page_obj.paginator.num_pages }}">Última</a>
         {% endif %}
-    </div>
-    <div>
-        <a href="{% url 'panel' %}" class="btn btn-secondary">
-            Volver
-        </a>
     </div>
 
 </div>
