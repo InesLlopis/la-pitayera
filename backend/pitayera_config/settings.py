@@ -189,4 +189,15 @@ AUTHENTICATION_BACKENDS = [
 
 ACCOUNT_LOGIN_METHODS = {'email'}
 ACCOUNT_SIGNUP_FIELDS = ['email*', 'password1*', 'password2*']
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+# UD5.5
+# EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = 'insllopis@gmail.com' # Email desde el que se envían los emails de confirmación
+EMAIL_HOST_PASSWORD = '*' # Contraseña generada por Google para la aplicación
+DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+
+ACCOUNT_EMAIL_VERIFICATION = 'mandatory'

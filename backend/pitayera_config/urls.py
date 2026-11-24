@@ -102,7 +102,7 @@ urlpatterns = [
     path('login/', login_views.LoginFormView.as_view(), name='login'),
     path('logout/', LogoutView.as_view(), name='logout'),
     
-    # UD5.4
+    # UD5.4 y 5
     path('accounts/', include('allauth.urls')),
 ]
 
