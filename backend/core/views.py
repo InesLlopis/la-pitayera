@@ -130,6 +130,9 @@ class CategoriaCreateView(SuccessMessageMixin, CreateUpdateContextMixin, CreateV
     titulo_creacion = 'Crear categoría'
     titulo_actualizacion = None
     url_borrado = None
+    
+    # URL para volver a la lista desde el formulario de creación/modificación
+    url_lista = 'categoria_list'
 
     def get_success_url(self):
         object = self.object
@@ -154,6 +157,9 @@ class CategoriaUpdateView(SuccessMessageMixin, CreateUpdateContextMixin, UpdateV
     titulo_creacion = None
     titulo_actualizacion = 'Actualizar categoría'
     url_borrado = 'categoria_delete'
+    
+    # URL para volver a la lista desde el formulario de creación/modificación
+    url_lista = 'categoria_list'
 
     def get_success_url(self):
         object = self.object
@@ -190,6 +196,9 @@ class ProductoCreateView(SuccessMessageMixin, PrecioMixin, CreateUpdateContextMi
     titulo_creacion = 'Crear producto'
     titulo_actualizacion = None
     url_borrado = None
+    
+    # URL para volver a la lista desde el formulario de creación/modificación
+    url_lista = 'producto_list'
 
     def get_success_url(self):
         object = self.object
@@ -214,6 +223,9 @@ class ProductoUpdateView(SuccessMessageMixin, PrecioMixin, CreateUpdateContextMi
     titulo_creacion = None
     titulo_actualizacion = 'Actualizar producto'
     url_borrado = 'producto_delete'
+    
+    # URL para volver a la lista desde el formulario de creación/modificación
+    url_lista = 'producto_list'
 
     def get_success_url(self):
         object = self.object
@@ -250,6 +262,10 @@ class PedidoCreateView(SuccessMessageMixin, CreateUpdateContextMixin, CreateView
     titulo_creacion = 'Crear pedido'
     titulo_actualizacion = None
     url_borrado = None
+    
+    # URL para volver a la lista desde el formulario de creación/modificación
+    url_lista = 'pedido_list'
+
 
     def get_success_url(self):
         object = self.object
@@ -274,6 +290,10 @@ class PedidoUpdateView(SuccessMessageMixin, CreateUpdateContextMixin, UpdateView
     titulo_creacion = None
     titulo_actualizacion = 'Actualizar pedido'
     url_borrado = 'pedido_delete'
+    
+    # URL para volver a la lista desde el formulario de creación/modificación
+    url_lista = 'pedido_list'
+
 
     def get_success_url(self):
         object = self.object
@@ -310,6 +330,10 @@ class DetallePedidoCreateView(SuccessMessageMixin, CantidadMixin, CreateUpdateCo
     titulo_creacion = 'Crear detalle de pedido'
     titulo_actualizacion = None
     url_borrado = None
+    
+    # URL para volver a la lista desde el formulario de creación/modificación
+    url_lista = 'detalle_pedido_list'
+
 
     def get_success_url(self):
         object = self.object
@@ -334,6 +358,10 @@ class DetallePedidoUpdateView(SuccessMessageMixin, CantidadMixin, CreateUpdateCo
     titulo_creacion = None
     titulo_actualizacion = 'Actualizar detalle de pedido'
     url_borrado = 'detalle_pedido_delete'
+    
+    # URL para volver a la lista desde el formulario de creación/modificación
+    url_lista = 'detalle_pedido_list'
+
 
     def get_success_url(self):
         object = self.object
@@ -370,6 +398,10 @@ class MovimientoInventarioCreateView(SuccessMessageMixin, CreateUpdateContextMix
     titulo_creacion = 'Crear movimiento de inventario'
     titulo_actualizacion = None
     url_borrado = None
+    
+    # URL para volver a la lista desde el formulario de creación/modificación
+    url_lista = 'movimiento_inventario_list'
+
 
     def get_success_url(self):
         object = self.object
@@ -394,6 +426,10 @@ class MovimientoInventarioUpdateView(SuccessMessageMixin, CreateUpdateContextMix
     titulo_creacion = None
     titulo_actualizacion = 'Actualizar movimiento de inventario'
     url_borrado = 'movimiento_inventario_delete'
+    
+    # URL para volver a la lista desde el formulario de creación/modificación
+    url_lista = 'movimiento_inventario_list'
+
 
     def get_success_url(self):
         object = self.object
@@ -430,6 +466,10 @@ class TipoMovimientoCreateView(SuccessMessageMixin, CreateUpdateContextMixin, Cr
     titulo_creacion = 'Crear tipo de movimiento'
     titulo_actualizacion = None
     url_borrado = None
+    
+    # URL para volver a la lista desde el formulario de creación/modificación
+    url_lista = 'tipo_movimiento_list'
+
 
     def get_success_url(self):
         object = self.object
@@ -454,6 +494,10 @@ class TipoMovimientoUpdateView(SuccessMessageMixin, CreateUpdateContextMixin, Up
     titulo_creacion = None
     titulo_actualizacion = 'Actualizar tipo de movimiento'
     url_borrado = 'tipo_movimiento_delete'
+    
+    # URL para volver a la lista desde el formulario de creación/modificación
+    url_lista = 'tipo_movimiento_list'
+
 
     def get_success_url(self):
         object = self.object
