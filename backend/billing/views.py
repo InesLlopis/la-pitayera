@@ -21,8 +21,14 @@ from django.contrib.auth.decorators import login_required
 class ClienteListView(OrderingByIdMixin, ListView): # UD4.2.i
     model = Cliente
     template_name = 'billing/cliente_list.html'
+    titulo_lista = 'Clientes'
     # UD3.8.b
     paginate_by = 5
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['titulo_lista'] = self.titulo_lista
+        return context
 
 # UD5.3
 @method_decorator(login_required, name="dispatch")
@@ -35,8 +41,14 @@ class ClienteDetailView(DetailView):
 class FacturaListView(OrderingByIdMixin, ListView): # UD4.2.i
     model = Factura
     template_name = 'billing/factura_list.html'
+    titulo_lista = 'Factura'
     # UD3.8.b
     paginate_by = 5
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['titulo_lista'] = self.titulo_lista
+        return context
 
 # UD5.3
 @method_decorator(login_required, name="dispatch")
@@ -49,8 +61,14 @@ class FacturaDetailView(DetailView):
 class CobroListView(OrderingByIdMixin, ListView): # UD4.2.i
     model = Cobro
     template_name = 'billing/cobro_list.html'
+    titulo_lista = 'Cobros'
     # UD3.8.b
     paginate_by = 5
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['titulo_lista'] = self.titulo_lista
+        return context
 
 # UD5.3
 @method_decorator(login_required, name="dispatch")
@@ -76,8 +94,9 @@ class ClienteCreateView(SuccessMessageMixin, CreateUpdateContextMixin, CreateVie
     titulo_actualizacion = None
     url_borrado = None
     
-    # URL para volver a la lista desde el formulario de creación/modificación
+    # URLs para breadcrums
     url_lista = 'cliente_list'
+    titulo_lista = 'Lista de Clientes'
 
     
     def get_success_url(self):
@@ -103,8 +122,9 @@ class ClienteUpdateView(SuccessMessageMixin, CreateUpdateContextMixin, UpdateVie
     titulo_actualizacion = 'Actualizar cliente'
     url_borrado = 'cliente_delete'
     
-    # URL para volver a la lista desde el formulario de creación/modificación
+    # URLs para breadcrums
     url_lista = 'cliente_list'
+    titulo_lista = 'Lista de Clientes'
 
 
     
@@ -144,8 +164,9 @@ class FacturaCreateView(SuccessMessageMixin, CreateUpdateContextMixin, CreateVie
     titulo_actualizacion = None
     url_borrado = None
     
-    # URL para volver a la lista desde el formulario de creación/modificación
+    # URLs para breadcrums
     url_lista = 'factura_list'
+    titulo_lista = 'Lista de Facturas'
 
 
     def get_success_url(self):
@@ -173,8 +194,9 @@ class FacturaUpdateView(SuccessMessageMixin, CreateUpdateContextMixin, UpdateVie
     titulo_actualizacion = 'Actualizar factura'
     url_borrado = 'factura_delete'
     
-    # URL para volver a la lista desde el formulario de creación/modificación
+    # URLs para breadcrums
     url_lista = 'factura_list'
+    titulo_lista = 'Lista de Facturas'
 
 
     def get_success_url(self):
@@ -214,8 +236,9 @@ class CobroCreateView(SuccessMessageMixin, CobroMixin, CreateUpdateContextMixin,
     titulo_actualizacion = None
     url_borrado = None
     
-    # URL para volver a la lista desde el formulario de creación/modificación
+    # URLs para breadcrums
     url_lista = 'cobro_list'
+    titulo_lista = 'Lista de Cobros'
 
 
     def get_success_url(self):
@@ -243,8 +266,9 @@ class CobroUpdateView(SuccessMessageMixin, CobroMixin, CreateUpdateContextMixin,
     titulo_actualizacion = 'Actualizar cobro'
     url_borrado = 'cobro_delete'
     
-    # URL para volver a la lista desde el formulario de creación/modificación
+    # URLs para breadcrums
     url_lista = 'cobro_list'
+    titulo_lista = 'Lista de Cobros'
 
 
     def get_success_url(self):

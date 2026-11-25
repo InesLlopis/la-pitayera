@@ -4,43 +4,48 @@
 
 {% block main_content %}
 <div class="container">
-    <h1>
-        <a href="{% url 'panel' %}" class="btn btn-secondary btn-sm" aria-label="Volver al panel"
-            title="Volver al panel">
-            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-        </a>
-        <span>Lista de Facturas</span>
-    </h1>
-    <div><a href="{% url 'factura_create' %}" class="btn btn-success">Crear</a></div>
-    <ul class="list-group mt-3">
-        {% comment %} UD3.8.b {% endcomment %}
-        {% for factura in page_obj %}
-        <li class="list-group-item">
-            <a href="{% url 'factura_update' pk=factura.id %}">
-                {{ factura }}
-            </a>
-        </li>
-        {% empty %}
-        <li>
-            <p>No existen facturas.</p>
-        </li>
-        {% endfor %}
-    </ul>
-    <div class="pagination">
-        {% if page_obj.has_previous %}
-        {% comment %} UD4.2.i {% endcomment %}
-        <a href="?ordering={{ request.GET.ordering }}&page=1">Primera</a>
-        <a href="?ordering={{ request.GET.ordering }}&page={{ page_obj.previous_page_number }}">Anterior</a>
-        {% endif %}
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a href="{% url 'panel' %}">Panel</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">
+                    {{ titulo_lista }}
+                </li>
+            </ol>
+        </nav>
+        <h1>Facturas</h1>
+        <div><a href="{% url 'factura_create' %}" class="btn btn-success">Crear</a></div>
+        <ul class="list-group mt-3">
+            {% comment %} UD3.8.b {% endcomment %}
+            {% for factura in page_obj %}
+            <li class="list-group-item">
+                <a href="{% url 'factura_update' pk=factura.id %}">
+                    {{ factura }}
+                </a>
+            </li>
+            {% empty %}
+            <li>
+                <p>No existen facturas.</p>
+            </li>
+            {% endfor %}
+        </ul>
+        <div class="pagination">
+            {% if page_obj.has_previous %}
+            {% comment %} UD4.2.i {% endcomment %}
+            <a href="?ordering={{ request.GET.ordering }}&page=1">Primera</a>
+            <a href="?ordering={{ request.GET.ordering }}&page={{ page_obj.previous_page_number }}">Anterior</a>
+            {% endif %}
 
-        <span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
-        </span>
+            <span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
+            </span>
 
-        {% if page_obj.has_next %}
-        <a href="?ordering={{ request.GET.ordering }}&page={{ page_obj.next_page_number }}">Siguiente</a>
-        <a href="?ordering={{ request.GET.ordering }}&page={{ page_obj.paginator.num_pages }}">Última</a>
-        {% endif %}
+            {% if page_obj.has_next %}
+            <a href="?ordering={{ request.GET.ordering }}&page={{ page_obj.next_page_number }}">Siguiente</a>
+            <a href="?ordering={{ request.GET.ordering }}&page={{ page_obj.paginator.num_pages }}">Última</a>
+            {% endif %}
+        </div>
+
     </div>
-
-</div>
 {% endblock main_content %}

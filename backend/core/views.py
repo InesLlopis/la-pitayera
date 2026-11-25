@@ -23,9 +23,15 @@ from django.contrib.auth.decorators import login_required
 class CategoriaListView(OrderingByIdMixin, ListView): # UD4.2.i
     model = Categoria
     template_name = 'core/categoria_list.html'
+    titulo_lista = 'Categoría'
     # UD3.8.b
     paginate_by = 5
-
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['titulo_lista'] = self.titulo_lista
+        return context
+    
 # UD3.7.a
 # UD5.3
 @method_decorator(login_required, name="dispatch")
@@ -39,9 +45,15 @@ class CategoriaDetailView(DetailView):
 class ProductoListView(OrderingByIdMixin, ListView): # UD4.2.i
     model = Producto
     template_name = 'core/producto_list.html'
+    titulo_lista = 'Producto'
     # UD3.8.b
     paginate_by = 5
-
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['titulo_lista'] = self.titulo_lista
+        return context
+    
 # UD3.7.a
 # UD5.3
 @method_decorator(login_required, name="dispatch")
@@ -55,8 +67,14 @@ class ProductoDetailView(DetailView):
 class PedidoListView(OrderingByIdMixin, ListView): # UD4.2.i
     model = Pedido
     template_name = 'core/pedido_list.html'
+    titulo_lista = 'Pedido'
     # UD3.8.b
     paginate_by = 5
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['titulo_lista'] = self.titulo_lista
+        return context
 
 # UD3.7.a
 # UD5.3
@@ -71,8 +89,14 @@ class PedidoDetailView(DetailView):
 class DetallePedidoListView(OrderingByIdMixin, ListView): # UD4.2.i
     model = DetallePedido
     template_name = 'core/detalle_pedido_list.html'
+    titulo_lista = 'Detalle de Pedido'
     # UD3.8.b
     paginate_by = 5
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['titulo_lista'] = self.titulo_lista
+        return context
 
 # UD3.7.a
 # UD5.3
@@ -87,8 +111,14 @@ class DetallePedidoDetailView(DetailView):
 class MovimientoInventarioListView(OrderingByIdMixin, ListView): # UD4.2.i
     model = MovimientoInventario
     template_name = 'core/movimiento_inventario_list.html'
+    titulo_lista = 'Movimientos de Inventario'
     # UD3.8.b
     paginate_by = 5
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['titulo_lista'] = self.titulo_lista
+        return context
 
 # UD3.7.a
 # UD5.3
@@ -103,8 +133,14 @@ class MovimientoInventarioDetailView(DetailView):
 class TipoMovimientoListView(OrderingByIdMixin, ListView): # UD4.2.i
     model = TipoMovimiento
     template_name = 'core/tipo_movimiento_list.html'
+    titulo_lista = 'Tipos de Movimiento'
     # UD3.8.b
     paginate_by = 5
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['titulo_lista'] = self.titulo_lista
+        return context
 
 # UD3.7.a
 # UD5.3
@@ -131,8 +167,9 @@ class CategoriaCreateView(SuccessMessageMixin, CreateUpdateContextMixin, CreateV
     titulo_actualizacion = None
     url_borrado = None
     
-    # URL para volver a la lista desde el formulario de creación/modificación
+    # URLs para breadcrums
     url_lista = 'categoria_list'
+    titulo_lista = 'Lista de Categorías'
 
     def get_success_url(self):
         object = self.object
@@ -158,8 +195,9 @@ class CategoriaUpdateView(SuccessMessageMixin, CreateUpdateContextMixin, UpdateV
     titulo_actualizacion = 'Actualizar categoría'
     url_borrado = 'categoria_delete'
     
-    # URL para volver a la lista desde el formulario de creación/modificación
+    # URLs para breadcrums
     url_lista = 'categoria_list'
+    titulo_lista = 'Lista de Categorías'
 
     def get_success_url(self):
         object = self.object
@@ -197,8 +235,9 @@ class ProductoCreateView(SuccessMessageMixin, PrecioMixin, CreateUpdateContextMi
     titulo_actualizacion = None
     url_borrado = None
     
-    # URL para volver a la lista desde el formulario de creación/modificación
+    # URLs para breadcrums
     url_lista = 'producto_list'
+    titulo_lista = 'Lista de Productos'
 
     def get_success_url(self):
         object = self.object
@@ -224,8 +263,9 @@ class ProductoUpdateView(SuccessMessageMixin, PrecioMixin, CreateUpdateContextMi
     titulo_actualizacion = 'Actualizar producto'
     url_borrado = 'producto_delete'
     
-    # URL para volver a la lista desde el formulario de creación/modificación
+    # URLs para breadcrums
     url_lista = 'producto_list'
+    titulo_lista = 'Lista de Productos'
 
     def get_success_url(self):
         object = self.object
@@ -263,8 +303,9 @@ class PedidoCreateView(SuccessMessageMixin, CreateUpdateContextMixin, CreateView
     titulo_actualizacion = None
     url_borrado = None
     
-    # URL para volver a la lista desde el formulario de creación/modificación
+    # URLs para breadcrums
     url_lista = 'pedido_list'
+    titulo_lista = 'Lista de Pedidos'
 
 
     def get_success_url(self):
@@ -291,8 +332,9 @@ class PedidoUpdateView(SuccessMessageMixin, CreateUpdateContextMixin, UpdateView
     titulo_actualizacion = 'Actualizar pedido'
     url_borrado = 'pedido_delete'
     
-    # URL para volver a la lista desde el formulario de creación/modificación
+    # URLs para breadcrums
     url_lista = 'pedido_list'
+    titulo_lista = 'Lista de Pedidos'
 
 
     def get_success_url(self):
@@ -331,8 +373,9 @@ class DetallePedidoCreateView(SuccessMessageMixin, CantidadMixin, CreateUpdateCo
     titulo_actualizacion = None
     url_borrado = None
     
-    # URL para volver a la lista desde el formulario de creación/modificación
+    # URLs para breadcrums
     url_lista = 'detalle_pedido_list'
+    titulo_lista = 'Lista de Detalles de Pedidos'
 
 
     def get_success_url(self):
@@ -359,8 +402,9 @@ class DetallePedidoUpdateView(SuccessMessageMixin, CantidadMixin, CreateUpdateCo
     titulo_actualizacion = 'Actualizar detalle de pedido'
     url_borrado = 'detalle_pedido_delete'
     
-    # URL para volver a la lista desde el formulario de creación/modificación
+    # URLs para breadcrums
     url_lista = 'detalle_pedido_list'
+    titulo_lista = 'Lista de Detalles de Pedidos'
 
 
     def get_success_url(self):
@@ -399,8 +443,9 @@ class MovimientoInventarioCreateView(SuccessMessageMixin, CreateUpdateContextMix
     titulo_actualizacion = None
     url_borrado = None
     
-    # URL para volver a la lista desde el formulario de creación/modificación
+    # URLs para breadcrums
     url_lista = 'movimiento_inventario_list'
+    titulo_lista = 'Lista de Movimientos de Inventario'
 
 
     def get_success_url(self):
@@ -427,8 +472,9 @@ class MovimientoInventarioUpdateView(SuccessMessageMixin, CreateUpdateContextMix
     titulo_actualizacion = 'Actualizar movimiento de inventario'
     url_borrado = 'movimiento_inventario_delete'
     
-    # URL para volver a la lista desde el formulario de creación/modificación
+    # URLs para breadcrums
     url_lista = 'movimiento_inventario_list'
+    titulo_lista = 'Lista de Movimientos de Inventario'
 
 
     def get_success_url(self):
@@ -467,8 +513,9 @@ class TipoMovimientoCreateView(SuccessMessageMixin, CreateUpdateContextMixin, Cr
     titulo_actualizacion = None
     url_borrado = None
     
-    # URL para volver a la lista desde el formulario de creación/modificación
+    # URLs para breadcrums
     url_lista = 'tipo_movimiento_list'
+    titulo_lista = 'Lista de Tipos de Movimientos'
 
 
     def get_success_url(self):
@@ -495,8 +542,9 @@ class TipoMovimientoUpdateView(SuccessMessageMixin, CreateUpdateContextMixin, Up
     titulo_actualizacion = 'Actualizar tipo de movimiento'
     url_borrado = 'tipo_movimiento_delete'
     
-    # URL para volver a la lista desde el formulario de creación/modificación
+    # URLs para breadcrums
     url_lista = 'tipo_movimiento_list'
+    titulo_lista = 'Lista de Tipos de Movimientos'
 
 
     def get_success_url(self):

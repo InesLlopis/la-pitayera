@@ -7,7 +7,23 @@
 <div class="container">
     {% comment %}UD4.4.a{% endcomment %}
     {% include 'common/messages.html' %}
-
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <a href="{% url 'panel' %}">Panel</a>
+        </li>
+        <li class="breadcrumb-item">
+            <a href="{% url url_lista %}">{{ titulo_lista }}</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+            {% if object %}
+                {{ titulo_actualizacion }}
+            {% else %}
+                {{ titulo_creacion }}
+            {% endif %}
+        </li>
+    </ol>
+</nav>
     <h2>{% if object %}
 
         {{ titulo_actualizacion}}
@@ -29,9 +45,7 @@
         <a class="btn btn-danger" role="button" href="{% url url_borrado object.id %}">Eliminar</a>
 
         {% endif %}
-        <a href="{% url url_lista %}" class="btn btn-secondary">
-            Volver
-        </a>
+        
     </form>
 </div>
 {% endblock %}

@@ -4,13 +4,18 @@
 
 {% block main_content %}
 <div class="container">
-<h1>
-        <a href="{% url 'panel' %}" class="btn btn-secondary btn-sm" aria-label="Volver al panel"
-            title="Volver al panel">
-            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-        </a>
-        <span>Lista de Detalles de Pedidos</span>
-    </h1>    <div>
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a href="{% url 'panel' %}">Panel</a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">
+                {{ titulo_lista }}
+            </li>
+        </ol>
+    </nav>
+    <h1>Detalles de Pedidos</h1>
+    <div>
         <a href="{% url 'detalle_pedido_create' %}" class="btn btn-success">
             Crear
         </a>
