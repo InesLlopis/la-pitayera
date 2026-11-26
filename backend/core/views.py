@@ -1,8 +1,9 @@
 from django.views.generic import ListView, DetailView
 from core.models import Categoria, Producto, Pedido, DetallePedido, MovimientoInventario, TipoMovimiento
+from common.mixins import BreadcrumbMixin
 
 # UD4.2.a
-from django.views.generic import TemplateView, CreateView, UpdateView, DeleteView
+from django.views.generic import CreateView, UpdateView, DeleteView
 from django.urls import reverse_lazy
 
 # UD4.2.d, UD4.2.f, UD4.2.h, UD4.2.i
@@ -20,17 +21,12 @@ from django.contrib.auth.decorators import login_required
 # UD3.7.a
 # UD5.3
 @method_decorator(login_required, name="dispatch")
-class CategoriaListView(OrderingByIdMixin, ListView): # UD4.2.i
+class CategoriaListView(BreadcrumbMixin, OrderingByIdMixin, ListView): # UD4.2.i
     model = Categoria
     template_name = 'core/categoria_list.html'
     titulo_lista = 'Categoría'
     # UD3.8.b
     paginate_by = 5
-    
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context['titulo_lista'] = self.titulo_lista
-        return context
     
 # UD3.7.a
 # UD5.3
@@ -42,17 +38,13 @@ class CategoriaDetailView(DetailView):
 # UD3.7.a
 # UD5.3
 @method_decorator(login_required, name="dispatch")
-class ProductoListView(OrderingByIdMixin, ListView): # UD4.2.i
+class ProductoListView(BreadcrumbMixin, OrderingByIdMixin, ListView): # UD4.2.i
     model = Producto
     template_name = 'core/producto_list.html'
     titulo_lista = 'Producto'
     # UD3.8.b
     paginate_by = 5
-    
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context['titulo_lista'] = self.titulo_lista
-        return context
+
     
 # UD3.7.a
 # UD5.3
@@ -64,17 +56,12 @@ class ProductoDetailView(DetailView):
 # UD3.7.a
 # UD5.3
 @method_decorator(login_required, name="dispatch")
-class PedidoListView(OrderingByIdMixin, ListView): # UD4.2.i
+class PedidoListView(BreadcrumbMixin, OrderingByIdMixin, ListView): # UD4.2.i
     model = Pedido
     template_name = 'core/pedido_list.html'
     titulo_lista = 'Pedido'
     # UD3.8.b
     paginate_by = 5
-    
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context['titulo_lista'] = self.titulo_lista
-        return context
 
 # UD3.7.a
 # UD5.3
@@ -86,17 +73,12 @@ class PedidoDetailView(DetailView):
 # UD3.7.a
 # UD5.3
 @method_decorator(login_required, name="dispatch")
-class DetallePedidoListView(OrderingByIdMixin, ListView): # UD4.2.i
+class DetallePedidoListView(BreadcrumbMixin, OrderingByIdMixin, ListView): # UD4.2.i
     model = DetallePedido
     template_name = 'core/detalle_pedido_list.html'
     titulo_lista = 'Detalle de Pedido'
     # UD3.8.b
     paginate_by = 5
-    
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context['titulo_lista'] = self.titulo_lista
-        return context
 
 # UD3.7.a
 # UD5.3
@@ -108,17 +90,12 @@ class DetallePedidoDetailView(DetailView):
 # UD3.7.a
 # UD5.3
 @method_decorator(login_required, name="dispatch")
-class MovimientoInventarioListView(OrderingByIdMixin, ListView): # UD4.2.i
+class MovimientoInventarioListView(BreadcrumbMixin, OrderingByIdMixin, ListView): # UD4.2.i
     model = MovimientoInventario
     template_name = 'core/movimiento_inventario_list.html'
     titulo_lista = 'Movimientos de Inventario'
     # UD3.8.b
     paginate_by = 5
-    
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context['titulo_lista'] = self.titulo_lista
-        return context
 
 # UD3.7.a
 # UD5.3
@@ -130,17 +107,12 @@ class MovimientoInventarioDetailView(DetailView):
 # UD3.7.a
 # UD5.3
 @method_decorator(login_required, name="dispatch")
-class TipoMovimientoListView(OrderingByIdMixin, ListView): # UD4.2.i
+class TipoMovimientoListView(BreadcrumbMixin, OrderingByIdMixin, ListView): # UD4.2.i
     model = TipoMovimiento
     template_name = 'core/tipo_movimiento_list.html'
     titulo_lista = 'Tipos de Movimiento'
     # UD3.8.b
     paginate_by = 5
-    
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context['titulo_lista'] = self.titulo_lista
-        return context
 
 # UD3.7.a
 # UD5.3

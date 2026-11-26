@@ -1,8 +1,9 @@
 from django.views.generic import ListView, DetailView
 from billing.models import Cliente, Factura, Cobro
+from common.mixins import BreadcrumbMixin
 
 # UD4.2.a
-from django.views.generic import TemplateView, CreateView, UpdateView, DeleteView
+from django.views.generic import CreateView, UpdateView, DeleteView
 from django.urls import reverse_lazy
 
 # UD4.2.d, UD4.2.f, UD4.2.h, UD4.2.i
@@ -18,17 +19,13 @@ from django.contrib.auth.decorators import login_required
 
 # UD5.3
 @method_decorator(login_required, name="dispatch")
-class ClienteListView(OrderingByIdMixin, ListView): # UD4.2.i
+class ClienteListView(BreadcrumbMixin, OrderingByIdMixin, ListView): # UD4.2.i
     model = Cliente
     template_name = 'billing/cliente_list.html'
     titulo_lista = 'Clientes'
     # UD3.8.b
     paginate_by = 5
-    
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context['titulo_lista'] = self.titulo_lista
-        return context
+
 
 # UD5.3
 @method_decorator(login_required, name="dispatch")
@@ -38,17 +35,14 @@ class ClienteDetailView(DetailView):
 
 # UD5.3
 @method_decorator(login_required, name="dispatch")
-class FacturaListView(OrderingByIdMixin, ListView): # UD4.2.i
+class FacturaListView(BreadcrumbMixin, OrderingByIdMixin, ListView): # UD4.2.i
     model = Factura
     template_name = 'billing/factura_list.html'
     titulo_lista = 'Factura'
     # UD3.8.b
     paginate_by = 5
     
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context['titulo_lista'] = self.titulo_lista
-        return context
+    
 
 # UD5.3
 @method_decorator(login_required, name="dispatch")
@@ -58,17 +52,13 @@ class FacturaDetailView(DetailView):
 
 # UD5.3
 @method_decorator(login_required, name="dispatch")
-class CobroListView(OrderingByIdMixin, ListView): # UD4.2.i
+class CobroListView(BreadcrumbMixin, OrderingByIdMixin, ListView): # UD4.2.i
     model = Cobro
     template_name = 'billing/cobro_list.html'
     titulo_lista = 'Cobros'
     # UD3.8.b
     paginate_by = 5
-    
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context['titulo_lista'] = self.titulo_lista
-        return context
+
 
 # UD5.3
 @method_decorator(login_required, name="dispatch")

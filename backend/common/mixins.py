@@ -76,3 +76,9 @@ class OrderingByIdMixin:
         if ordering == "desc":
             return queryset.order_by("-id")
         return queryset
+    
+class BreadcrumbMixin:
+    def get_context_data(self, **kwargs):
+            context = super().get_context_data(**kwargs)
+            context['titulo_lista'] = self.titulo_lista
+            return context
