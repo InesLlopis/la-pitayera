@@ -1,0 +1,26 @@
+schema: spec-driven
+
+context: |
+  Proyecto: La Pitayera.
+  Aplicación web desarrollada con Django y Python.
+  El frontend funcional utiliza templates Django.
+  La aplicación gestiona productos, categorías, inventario,
+  pedidos, clientes, facturas y cobros.
+  Las especificaciones deben redactarse en español.
+  Deben reflejar el código y las funcionalidades existentes.
+  No se deben inventar funcionalidades ni reglas de negocio.
+  No se debe modificar el código de la aplicación al elaborar
+  las especificaciones.
+
+rules:
+  proposal:
+    - Redactar en español.
+    - Describir el objetivo y el alcance del cambio.
+  specs:
+    - Incluir requisitos y criterios de aceptación comprobables.
+    - Documentar casos límite y errores previstos.
+    - No inventar comportamientos no respaldados por el código.
+  design:
+    - Respetar la arquitectura Django existente.
+  tasks:
+    - Dividir el trabajo en tareas concretas.
