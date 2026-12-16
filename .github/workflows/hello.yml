@@ -5,5 +5,5 @@ on: push
 jobs:
  saludo:
   runs-on: ubuntu-latest
-   steps:
-    - run: echo "Hello World"
+  steps:
+   - run: echo "Hello World"
